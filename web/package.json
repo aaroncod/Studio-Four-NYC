@@ -1,7 +1,8 @@
 {
-  "name": "shopify-app-template-node",
+  "name": "studio-four-nyc-web",
   "version": "1.0.0",
   "private": true,
+  "author": "Jeronone Technologies Pvt Ltd <sandeep@jeronone.com>",
   "license": "UNLICENSED",
   "scripts": {
     "debug": "node --inspect-brk index.js",

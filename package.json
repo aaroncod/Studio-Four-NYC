@@ -1,7 +1,8 @@
 {
-  "name": "my-node-app",
+  "name": "studio-four-nyc",
   "version": "1.0.0",
   "main": "web/index.js",
+  "author": "Jeronone Technologies Pvt Ltd <sandeep@jeronone.com>",
   "license": "UNLICENSED",
   "scripts": {
     "shopify": "shopify",

@@ -1,7 +1,21 @@
-# This file stores configurations for your Shopify app.
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = ""
+client_id = "7963744e5ed94fe201f3d47b5aeec550"
+name = "Studio Four NYC"
+application_url = "https://www.jeronone.co.in/index.html"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-01"
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "write_products"
+scopes = "read_orders,write_orders,read_customers,write_customers,customer_read_customers,customer_write_customers"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = [ "https://www.jeronone.co.in/index.html" ]

@@ -1,9 +1,47 @@
 import { DeliveryMethod } from "@shopify/shopify-api";
+import shopify from "./shopify.js";
+import { syncCustomerSalespersonFromTags } from "./salesperson.js";
+
+async function syncCustomerSalespersonForShop(shop, body) {
+  const payload = JSON.parse(body);
+  const customerId =
+    payload.admin_graphql_api_id ||
+    (payload.id ? `gid://shopify/Customer/${payload.id}` : null);
+
+  if (!customerId) return;
+
+  const sessions = await shopify.config.sessionStorage.findSessionsByShop(shop);
+  const offlineSession = sessions.find((session) => !session.isOnline);
+
+  if (!offlineSession) return;
+
+  const admin = new shopify.api.clients.Graphql({
+    session: offlineSession,
+  });
+
+  await syncCustomerSalespersonFromTags(admin, customerId);
+}
 
 /**
  * @type {{[key: string]: import("@shopify/shopify-api").WebhookHandler}}
  */
 export default {
+  CUSTOMERS_CREATE: {
+    deliveryMethod: DeliveryMethod.Http,
+    callbackUrl: "/api/webhooks",
+    callback: async (_topic, shop, body) => {
+      await syncCustomerSalespersonForShop(shop, body);
+    },
+  },
+
+  CUSTOMERS_UPDATE: {
+    deliveryMethod: DeliveryMethod.Http,
+    callbackUrl: "/api/webhooks",
+    callback: async (_topic, shop, body) => {
+      await syncCustomerSalespersonForShop(shop, body);
+    },
+  },
+
   /**
    * Customers can request their data from a store owner. When this happens,
    * Shopify invokes this privacy webhook.

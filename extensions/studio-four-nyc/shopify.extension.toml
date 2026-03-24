@@ -1,0 +1,15 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "Studio Four NYC"
+handle = "studio-four-nyc"
+uid = "E6A1016B-20EE-43A4-9DDE-461F0092705D"
+type = "ui_extension"
+
+[[extensions.targeting]]
+target = "customer-account.order-status.block.render"
+module = "./src/OrderStatusExtension.jsx"
+
+[[extensions.targeting]]
+target = "customer-account.order-index.block.render"
+module = "./src/OrderIndexExtension.jsx"

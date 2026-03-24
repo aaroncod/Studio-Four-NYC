@@ -7,6 +7,10 @@ import serveStatic from "serve-static";
 import shopify from "./shopify.js";
 import productCreator from "./product-creator.js";
 import PrivacyWebhookHandlers from "./privacy.js";
+import {
+  getSalespersonDetails,
+  setSalespersonDetails,
+} from "./salesperson.js";
 
 const PORT = parseInt(
   process.env.BACKEND_PORT || process.env.PORT || "3000",
@@ -31,9 +35,6 @@ app.post(
   shopify.config.webhooks.path,
   shopify.processWebhooks({ webhookHandlers: PrivacyWebhookHandlers })
 );
-
-// If you are adding routes outside of the /api path, remember to
-// also add a proxy rule for them in web/frontend/vite.config.js
 
 app.use("/api/*", shopify.validateAuthenticatedSession());
 
@@ -67,6 +68,64 @@ app.post("/api/products", async (_req, res) => {
     error = e.message;
   }
   res.status(status).send({ success: status === 200, error });
+});
+
+app.get("/api/orders/salesperson", async (req, res) => {
+  const orderId = req.query.orderId;
+
+  if (!orderId || typeof orderId !== "string") {
+    return res.status(400).send({ error: "orderId is required" });
+  }
+
+  const admin = new shopify.api.clients.Graphql({
+    session: res.locals.shopify.session,
+  });
+  try {
+    const details = await getSalespersonDetails(admin, orderId);
+
+    if (!details.order) {
+      return res.status(404).send({ error: "Order not found" });
+    }
+
+    return res.status(200).send(details);
+  } catch (error) {
+    return res.status(500).send({ error: error.message });
+  }
+});
+
+app.post("/api/orders/salesperson", async (req, res) => {
+  const { orderId, salesperson } = req.body ?? {};
+
+  if (!orderId || typeof orderId !== "string") {
+    return res.status(400).send({ error: "orderId is required" });
+  }
+
+  const normalizedSalesperson = {
+    name: salesperson?.name?.trim?.() || "",
+    email: salesperson?.email?.trim?.() || "",
+    phone: salesperson?.phone?.trim?.() || "",
+  };
+
+  const admin = new shopify.api.clients.Graphql({
+    session: res.locals.shopify.session,
+  });
+  try {
+    const result = await setSalespersonDetails(
+      admin,
+      orderId,
+      normalizedSalesperson
+    );
+
+    if (result.userErrors?.length) {
+      return res.status(422).send({ error: result.userErrors[0].message });
+    }
+
+    const details = await getSalespersonDetails(admin, orderId);
+
+    return res.status(200).send(details);
+  } catch (error) {
+    return res.status(500).send({ error: error.message });
+  }
 });
 
 app.use(shopify.cspHeaders());
