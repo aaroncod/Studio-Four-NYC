@@ -20,8 +20,6 @@ function OrderStatusExtension() {
   const [state, setState] = useState({
     isLoading: true,
     error: "",
-    tag: "",
-    lookupKey: "",
     salesperson: {
       name: "",
       email: "",
@@ -38,8 +36,6 @@ function OrderStatusExtension() {
           setState({
             isLoading: false,
             error: "",
-            tag: "",
-            lookupKey: "",
             salesperson: { name: "", email: "", phone: "" },
           });
         }
@@ -47,15 +43,13 @@ function OrderStatusExtension() {
       }
 
       try {
-        const salesperson = await loadShopSalespersonByCustomerKey();
+        const matched = await loadShopSalespersonByCustomerKey();
 
         if (!cancelled) {
           setState({
             isLoading: false,
             error: "",
-            tag: "",
-            lookupKey: "",
-            salesperson,
+            salesperson: matched.salesperson,
           });
         }
       } catch (error) {
@@ -63,8 +57,6 @@ function OrderStatusExtension() {
           setState({
             isLoading: false,
             error: error.message,
-            tag: "",
-            lookupKey: "",
             salesperson: { name: "", email: "", phone: "" },
           });
         }
@@ -78,8 +70,29 @@ function OrderStatusExtension() {
     };
   }, [customer?.id]);
 
-  if (state.isLoading || state.error) {
+  if (state.isLoading) {
     return null;
+  }
+
+  if (state.error) {
+    return (
+      <View
+        border="base"
+        cornerRadius="base"
+        shadow="base"
+        padding="base"
+        background="transparent"
+      >
+        <BlockStack spacing="tight">
+          <Text emphasis="bold" size="large">
+            Here&apos;s your Salesperson Info :
+          </Text>
+          <Text size="small" appearance="critical">
+            Unable to load salesperson info: {state.error}
+          </Text>
+        </BlockStack>
+      </View>
+    );
   }
 
   if (
@@ -166,11 +179,15 @@ async function loadShopSalespersonByCustomerKey() {
     const parsed = getSalespersonFromDirectory(directory, tag);
 
     if (parsed.name || parsed.email || parsed.phone) {
-      return parsed;
+      return {
+        salesperson: parsed,
+      };
     }
   }
 
-  return { name: "", email: "", phone: "" };
+  return {
+    salesperson: { name: "", email: "", phone: "" },
+  };
 }
 
 async function loadSalespersonDirectory() {

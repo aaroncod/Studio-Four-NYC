@@ -7,7 +7,7 @@
   "scripts": {
     "shopify": "shopify",
     "build": "shopify app build",
-    "dev": "shopify app dev",
+    "dev": "shopify app dev --tunnel-url https://green-trains-hide.loca.lt:3001",
     "info": "shopify app info",
     "generate": "shopify app generate",
     "deploy": "shopify app deploy"

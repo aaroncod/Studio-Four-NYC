@@ -1,0 +1,61 @@
+api_version = "2025-07"
+
+[[extensions]]
+name = "Studio Four NYC Client Pages"
+handle = "studio-four-nyc-client-pages"
+uid = "39059533-c144-fba0-b069-e975e7a634163dd8fb75"
+type = "ui_extension"
+
+[[extensions.targeting]]
+target = "customer-account.order-index.block.render"
+module = "./src/OrderIndexClientPageExtension.jsx"
+
+[extensions.settings]
+
+[[extensions.settings.fields]]
+key = "trade_heading"
+type = "single_line_text_field"
+name = "Trade: Heading"
+description = "Trade customers. Leave blank to keep hidden."
+
+[[extensions.settings.fields]]
+key = "trade_description"
+type = "multi_line_text_field"
+name = "Trade: Description"
+description = "Trade customers. Separate paragraphs with a blank line. Leave blank to keep hidden."
+
+[[extensions.settings.fields]]
+key = "pending_heading"
+type = "single_line_text_field"
+name = "Pending: Heading"
+description = "Pending trade customers. Leave blank to keep hidden."
+
+[[extensions.settings.fields]]
+key = "pending_description"
+type = "multi_line_text_field"
+name = "Pending: Description"
+description = "Pending trade customers. Separate paragraphs with a blank line. Leave blank to keep hidden."
+
+[[extensions.settings.fields]]
+key = "retail_heading"
+type = "single_line_text_field"
+name = "Retail: Heading"
+description = "Retail customers. Leave blank to keep hidden."
+
+[[extensions.settings.fields]]
+key = "retail_description"
+type = "multi_line_text_field"
+name = "Retail: Description"
+description = "Retail customers. Separate paragraphs with a blank line. Leave blank to keep hidden."
+
+[[extensions.settings.fields]]
+key = "no_tag_heading"
+type = "single_line_text_field"
+name = "No Tag: Heading"
+description = "Customers with no matching trade, pending, or retail tags. Leave blank to keep hidden."
+
+[[extensions.settings.fields]]
+key = "no_tag_description"
+type = "multi_line_text_field"
+name = "No Tag: Description"
+description = "Customers with no matching trade, pending, or retail tags. Separate paragraphs with a blank line. Leave blank to keep hidden."

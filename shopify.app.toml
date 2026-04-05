@@ -1,8 +1,8 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "7963744e5ed94fe201f3d47b5aeec550"
+client_id = "d17ee44f388bf0ba0f11742bb7c5ba7b"
 name = "Studio Four NYC"
-application_url = "https://www.jeronone.co.in/index.html"
+application_url = "https://jeronone.co.in/index.html"
 embedded = true
 
 [build]
@@ -18,4 +18,4 @@ optional_scopes = [ ]
 use_legacy_install_flow = false
 
 [auth]
-redirect_urls = [ "https://www.jeronone.co.in/index.html" ]
+redirect_urls = [ "https://jeronone.co.in/index.html" ]
