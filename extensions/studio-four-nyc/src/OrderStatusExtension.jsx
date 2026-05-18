@@ -129,16 +129,14 @@ function OrderStatusExtension() {
               </Link>
             </InlineLayout>
           ) : null}
-            {state.salesperson.phone ? (
+          {state.salesperson.phone ? (
             <InlineLayout
               columns={[60, "fill"]}
               spacing="none"
               blockAlignment="center"
             >
                 <Text appearance="subdued" size="small">Phone</Text>
-                <Link to={`tel:${state.salesperson.phone}`}>
-                  {state.salesperson.phone}
-                </Link>
+                <Text size="small">{state.salesperson.phone}</Text>
               </InlineLayout>
             ) : null}
       </BlockStack>

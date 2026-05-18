@@ -159,7 +159,6 @@ function SalespersonDetails({ salesperson }) {
         <SalespersonRow
           label="Phone"
           value={salesperson.phone}
-          href={`tel:${salesperson.phone}`}
         />
       ) : null}
     </BlockStack>
@@ -335,7 +334,45 @@ function parseInlineFormatting(value) {
     });
   }
 
-  return parts.length ? parts : [{ type: "text", value }];
+  const normalizedParts = parts.length ? parts : [{ type: "text", value }];
+  return normalizedParts.flatMap(linkifyTextPart);
+}
+
+function linkifyTextPart(part) {
+  if (part.type !== "text" || !part.value) {
+    return [part];
+  }
+
+  const emailPattern = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
+  const fragments = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = emailPattern.exec(part.value)) !== null) {
+    if (match.index > lastIndex) {
+      fragments.push({
+        type: "text",
+        value: part.value.slice(lastIndex, match.index),
+      });
+    }
+
+    fragments.push({
+      type: "link",
+      label: match[0],
+      url: `mailto:${match[0]}`,
+    });
+
+    lastIndex = emailPattern.lastIndex;
+  }
+
+  if (lastIndex < part.value.length) {
+    fragments.push({
+      type: "text",
+      value: part.value.slice(lastIndex),
+    });
+  }
+
+  return fragments.length ? fragments : [part];
 }
 
 function paragraphsFrom(value) {
